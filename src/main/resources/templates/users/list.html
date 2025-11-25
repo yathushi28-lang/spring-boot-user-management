@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .user-form { margin-bottom: 30px; padding: 20px; border: 2px solid #ddd; background-color: #f9f9f9; border-radius: 5px; }
+        .user-card { border: 1px solid #ccc; padding: 15px; margin: 10px 0; background-color: #fff; border-radius: 5px; border-left: 4px solid #4CAF50; }
+        input, button { margin: 5px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        input { width: 200px; }
+        button { background-color: #4CAF50; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #45a049; }
+        a { color: #007bff; text-decoration: none; margin-right: 15px; padding: 5px 10px; border: 1px solid #007bff; border-radius: 3px; }
+        a:hover { background-color: #007bff; color: white; }
+        h1 { color: #333; text-align: center; }
+        h3 { color: #555; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🚀 User Management System</h1>
+
+    <!-- Add User Form -->
+    <div class="user-form">
+        <h3>➕ Add New User</h3>
+        <form th:action="@{/users}" method="post">
+            <input type="text" name="name" placeholder="Enter Name" required>
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <input type="text" name="content" placeholder="Enter Content/Notes">
+            <button type="submit">✅ Add User</button>
+        </form>
+    </div>
+
+    <!-- Users List -->
+    <h3>👥 All Users</h3>
+    <div th:each="user : ${users}" class="user-card">
+        <h4 th:text="${user.name}">User Name</h4>
+        <p><strong>Email:</strong> <span th:text="${user.email}">user@example.com</span></p>
+        <p><strong>Content:</strong> <span th:text="${user.content}">Content here</span></p>
+        <p><strong>Created:</strong> <span th:text="${user.createdAt}">2025-11-19</span></p>
+        <a th:href="@{/users/edit/{id}(id=${user.id})}">✏️ Edit</a>
+        <a th:href="@{/users/delete/{id}(id=${user.id})}"
+           onclick="return confirm('Are you sure you want to delete this user?')">🗑️ Delete</a>
+    </div>
+
+    <!-- Message when no users -->
+    <div th:if="${users.empty}">
+        <p style="text-align: center; color: #666; font-style: italic;">
+            No users found. Add your first user above!
+        </p>
+    </div>
+</div>
+</body>
+</html>
